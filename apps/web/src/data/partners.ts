@@ -1,0 +1,21 @@
+/** Logos de empresas asociadas a la Cámara (extraídos del sitio anterior) */
+export const PARTNER_LOGOS = [
+  '/images/partners/partner-01.png',
+  '/images/partners/partner-02.jpg',
+  '/images/partners/partner-03.jpg',
+  '/images/partners/partner-04.jpg',
+  '/images/partners/partner-05.png',
+  '/images/partners/partner-06.png',
+  '/images/partners/partner-07.jpg',
+  '/images/partners/partner-08.jpg',
+  '/images/partners/partner-09.png',
+  '/images/partners/partner-10.jpg',
+  '/images/partners/partner-11.jpg',
+  '/images/partners/partner-12.png',
+  '/images/partners/partner-13.png',
+  '/images/partners/partner-14.png',
+  '/images/partners/partner-15.jpg',
+  '/images/partners/partner-16.jpg',
+  '/images/partners/partner-17.jpg',
+  '/images/partners/partner-18.jpg',
+] as const
