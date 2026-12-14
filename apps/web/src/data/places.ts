@@ -51,6 +51,10 @@ export const PLACES: Place[] = [
       'Bodega y alojamiento en cabañas. Ofrecen visitas guiadas y degustaciones.',
     image:
       'https://lh3.googleusercontent.com/p/AF1QipNJm0hsG_hkGSIvO33KmY-i8BPiR8eiKQGO80Yf=s1360-w1360-h1020',
+    images: [
+      'https://lh3.googleusercontent.com/p/AF1QipNJm0hsG_hkGSIvO33KmY-i8BPiR8eiKQGO80Yf=s1360-w1360-h1020',
+      'https://lh3.googleusercontent.com/p/AF1QipMK_SUe4Ri3ufsb_c9JU7I-PGpxIAEMPJJejA9A=s1360-w1360-h1020',
+    ],
     website: 'http://saxsegisa.com.ar',
     phone: '2644578366',
     instagram: 'https://www.instagram.com/bodega_segisa/',
@@ -85,6 +89,18 @@ export const PLACES: Place[] = [
     coords: [-31.6909003, -68.5498987],
     onMap: true,
   },
+  {
+    id: 'finca-camunas',
+    name: 'Finca Camuñas',
+    category: 'bodegas',
+    description:
+      'Antigua bodega con más de 100 años en la ladera de la Sierra Chica de Zonda (La Rinconada, Pocito). Elabora vinos y espumantes de partidas limitadas. Antes conocida como Bodega Las Marianas.',
+    image: ASSETS.vines,
+    images: [ASSETS.vines, ASSETS.hero, ASSETS.gallery],
+    phone: '2645669061',
+    coords: [-31.6525, -68.572],
+    onMap: true,
+  },
 
   // —— Aceiteras ——
   {
@@ -107,6 +123,10 @@ export const PLACES: Place[] = [
       'Emprendimiento agroecológico con visitas guiadas por olivares centenarios, molino aceitero y degustación de varietales.',
     image:
       'https://lh3.googleusercontent.com/p/AF1QipNCRLKiUgpu0RdVzuPyPZThap6r-APPMrTmr6sG=s1360-w1360-h1020',
+    images: [
+      'https://lh3.googleusercontent.com/p/AF1QipNCRLKiUgpu0RdVzuPyPZThap6r-APPMrTmr6sG=s1360-w1360-h1020',
+      'https://lh3.googleusercontent.com/p/AF1QipM7YaFmnZwMqus8orTi98mttQw21for3NAfhbCZ=s1360-w1360-h1020',
+    ],
     website: 'https://www.instagram.com/tutuna_san_juan/',
     phone: '2644070766',
     instagram: 'https://www.instagram.com/tutuna_san_juan/',
@@ -127,20 +147,6 @@ export const PLACES: Place[] = [
     coords: [-31.8065694, -68.5421459],
     onMap: true,
   },
-  {
-    id: 'salmuera-aceitera',
-    name: 'La Salmuera',
-    category: 'aceiteras',
-    description:
-      'También forma parte de la Ruta del Olivo, con propuesta gastronómica y experiencia en el entorno olivarero.',
-    image:
-      'https://lasalmuera.com.ar/wp-content/uploads/2021/06/IMG_8547-scaled.jpg',
-    website: 'https://lasalmuera.com.ar/',
-    phone: '2644988604',
-    instagram: 'https://www.instagram.com/lasalmuerasanjuan/',
-    coords: [-31.5957119, -68.6041221],
-    onMap: true,
-  },
 
   // —— Gastronomía ——
   {
@@ -158,27 +164,15 @@ export const PLACES: Place[] = [
     onMap: true,
   },
   {
-    id: 'salmuera-gastro',
-    name: 'La Salmuera',
+    id: 'la-trama',
+    name: 'La Trama',
     category: 'gastronomia',
     description:
-      'Especialidades a la parrilla, platos tradicionales, opciones sin TACC, veganas y vegetarianas. Almuerzo, merienda y cena con shows los fines de semana.',
-    image:
-      'https://lasalmuera.com.ar/wp-content/uploads/2021/06/IMG_2841-scaled.jpg',
-    website: 'https://lasalmuera.com.ar/',
-    phone: '2644988604',
-    instagram: 'https://www.instagram.com/lasalmuerasanjuan/',
-    coords: [-31.5957119, -68.6041221],
-    onMap: true,
-  },
-  {
-    id: 'del-parque',
-    name: 'Del Parque Heladería y Confitería',
-    category: 'gastronomia',
-    description: 'Consumo en el lugar y para llevar. Abierto de lunes a lunes de 8 a 00 hs.',
+      'Espacio de café, heladería y confitería frente a la Plaza Libertad. Consumo en el lugar y para llevar. Abierto de lunes a lunes.',
     image:
       'https://lh3.googleusercontent.com/p/AF1QipMXKkqzfbKskWWWS3s-VX0LUuwBHcOG5YFBZEnJ=s1360-w1360-h1020',
     phone: '2646716329',
+    instagram: 'https://www.instagram.com/latramaespacio/',
     coords: [-31.6584155, -68.5789342],
     onMap: true,
   },
@@ -189,7 +183,7 @@ export const PLACES: Place[] = [
     description:
       'Eventos y resto. Viernes de 21:00 a 02:30 · Sábados de 13:00 a 17:00 y de 21:30 a 03:00 · Domingos de 13:00 a 17:00.',
     image:
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyx4r0gReVO3JN9_1Cazwu99wD',
+      'https://cf.bstatic.com/xdata/images/hotel/max1024x768/842222081.jpg?k=835aea1dfb057780dc363d3c4667f7425f9750d05796cadd591f49a7fb7cdde2&o=',
     website: 'https://www.instagram.com/tneventosyresto/',
     phone: '+54 9 264 5656584',
     instagram: 'https://www.instagram.com/tneventosyresto/',
@@ -316,6 +310,20 @@ export const PLACES: Place[] = [
     coords: [-31.6839855, -68.5479364],
     onMap: true,
   },
+  {
+    id: 'tierras-negras-alojamiento',
+    name: 'Tierras Negras Alojamientos',
+    category: 'alojamientos',
+    description:
+      'Club de campo en Calle 11, a metros de Ruta 40. Apartamentos con cocina, Wi-Fi, estacionamiento y entorno natural con vista a la montaña.',
+    image:
+      'https://cf.bstatic.com/xdata/images/hotel/max1024x768/842222081.jpg?k=835aea1dfb057780dc363d3c4667f7425f9750d05796cadd591f49a7fb7cdde2&o=',
+    website: 'https://www.instagram.com/tneventosyresto/',
+    phone: '+54 9 264 5656584',
+    instagram: 'https://www.instagram.com/tneventosyresto/',
+    coords: [-31.665046, -68.537905],
+    onMap: true,
+  },
 
   // —— Actividades ——
   {
@@ -329,17 +337,6 @@ export const PLACES: Place[] = [
     phone: '2644240219',
     instagram: 'https://www.instagram.com/aeroclubsanjuan/',
     coords: [-31.61, -68.54701],
-    onMap: true,
-  },
-  {
-    id: 'elisan',
-    name: 'Elisan y Compañía Viajes',
-    category: 'actividades',
-    description: 'Agencia de viajes.',
-    image:
-      'https://lh3.googleusercontent.com/p/AF1QipM4gz3NG15sU-QpbMBgwTlbn5WMTLaULd2v4qVy=s1360-w1360-h1020',
-    phone: '264154106300',
-    coords: [-31.6628729, -68.5404433],
     onMap: true,
   },
 ]

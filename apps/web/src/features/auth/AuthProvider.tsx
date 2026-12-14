@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
-import { isSupabaseConfigured, supabase } from '@/lib/supabase'
+import { isSupabaseConfigured, isSupabaseUrlValid, supabase } from '@/lib/supabase'
 
 type AuthContextValue = {
   configured: boolean
@@ -52,6 +52,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signIn = useCallback(async (email: string, password: string) => {
     if (!supabase) throw new Error('Supabase no configurado')
+    if (!isSupabaseUrlValid) {
+      throw new Error(
+        'VITE_SUPABASE_URL está mal: usá https://XXXX.supabase.co (Settings → API), no la URL de Vercel.',
+      )
+    }
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) throw error
   }, [])

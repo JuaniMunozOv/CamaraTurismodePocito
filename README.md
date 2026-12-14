@@ -5,6 +5,7 @@ Repositorio del portal **turismopocito.com**.
 | Pieza | Ubicación |
 |--------|-----------|
 | Sitio React (producción) | [`apps/web`](apps/web) |
+| Guía turística (ebook + panel) | [`apps/guia`](apps/guia) y API en [`apps/guia-api`](apps/guia-api) |
 | SQL / Supabase | [`supabase/schema.sql`](supabase/schema.sql) |
 | Docs (panel, setup) | [`docs/`](docs) |
 | Propuestas Word | [`docs/propuestas/`](docs/propuestas) |
@@ -63,7 +64,9 @@ Cada push a `main` vuelve a desplegar solo.
 ```
 CamaraTurismodePocito/
 ├── apps/
-│   └── web/                 # App React (lo que sirve Vercel)
+│   ├── web/                 # Sitio institucional (Vercel)
+│   ├── guia/                # Ebook + panel
+│   └── guia-api/            # API Express + SQLite
 ├── supabase/
 │   └── schema.sql           # Tabla novedades + RLS + storage
 ├── docs/
@@ -77,7 +80,17 @@ CamaraTurismodePocito/
 
 ---
 
-## Próximos desarrollos (espacio preparado)
+## Guía turística (ebook)
 
-- `apps/guia/` o `apps/ebook/` — ebook interactivo  
-- Panel de novedades ya vive en `apps/web` (`/admin`)
+Es una app aparte del sitio institucional: se comparte por link o QR. El panel de novedades sigue en `apps/web` (`/admin`). El contenido de la guía se edita en su propio panel y queda guardado en SQLite, sin redeploy.
+
+Manual completo: [`apps/guia/README.md`](apps/guia/README.md).
+
+```bash
+cd apps/guia-api && cp .env.example .env && npm install && npm run dev
+cd apps/guia && npm install && npm run dev
+```
+
+- Guía: http://localhost:5174/#/
+- Panel: http://localhost:5174/#/admin/login  
+  Usuario `admin` / contraseña `pocito-admin` (cambiala en `apps/guia-api/.env` antes de publicar).

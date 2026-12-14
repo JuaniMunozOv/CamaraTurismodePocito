@@ -69,11 +69,32 @@ export async function deleteNovedad(id: string): Promise<void> {
   if (error) throw error
 }
 
-const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+const ALLOWED_TYPES = [
+  'image/jpeg',
+  'image/jpg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+  'image/pjpeg',
+]
 const MAX_BYTES = 3 * 1024 * 1024 // 3 MB
 
+function normalizeExt(file: File): string {
+  const fromName = file.name.split('.').pop()?.toLowerCase()
+  if (fromName && ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(fromName)) {
+    return fromName === 'jpeg' ? 'jpg' : fromName
+  }
+  if (file.type.includes('png')) return 'png'
+  if (file.type.includes('webp')) return 'webp'
+  if (file.type.includes('gif')) return 'gif'
+  return 'jpg'
+}
+
 export async function uploadNovedadImage(file: File): Promise<string> {
-  if (!ALLOWED_TYPES.includes(file.type)) {
+  const type = (file.type || '').toLowerCase()
+  const okType = !type || ALLOWED_TYPES.includes(type)
+  const okName = /\.(jpe?g|png|webp|gif)$/i.test(file.name)
+  if (!okType && !okName) {
     throw new Error('Formato no permitido. Usá JPG, PNG, WebP o GIF.')
   }
   if (file.size > MAX_BYTES) {
@@ -81,16 +102,25 @@ export async function uploadNovedadImage(file: File): Promise<string> {
   }
 
   const client = requireSupabase()
-  const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg'
+  const ext = normalizeExt(file)
   const path = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`
 
   const { error } = await client.storage.from(BUCKET).upload(path, file, {
     cacheControl: '3600',
     upsert: false,
-    contentType: file.type,
+    contentType: type || `image/${ext === 'jpg' ? 'jpeg' : ext}`,
   })
-  if (error) throw error
+  if (error) {
+    throw new Error(
+      error.message.includes('row-level security') || error.message.includes('policy')
+        ? 'No se pudo subir: revisá que el bucket “novedades” exista y sea público (SQL schema).'
+        : error.message,
+    )
+  }
 
   const { data } = client.storage.from(BUCKET).getPublicUrl(path)
+  if (!data.publicUrl) {
+    throw new Error('No se obtuvo la URL pública de la imagen.')
+  }
   return data.publicUrl
 }

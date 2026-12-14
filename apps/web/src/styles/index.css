@@ -52,3 +52,55 @@ body {
 @utility animate-marquee {
   animation: marquee 45s linear infinite;
 }
+
+/* Contenido enriquecido de novedades (admin + portada) */
+.novedad-content a,
+.novedad-editor a {
+  color: var(--color-nav);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.novedad-content p,
+.novedad-editor p {
+  margin: 0.35em 0;
+}
+
+.novedad-content h2,
+.novedad-editor h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin: 0.5em 0 0.25em;
+}
+
+.novedad-content h3,
+.novedad-editor h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin: 0.45em 0 0.2em;
+}
+
+.novedad-content ul,
+.novedad-editor ul,
+.novedad-content ol,
+.novedad-editor ol {
+  margin: 0.4em 0;
+  padding-left: 1.25rem;
+}
+
+.novedad-content blockquote,
+.novedad-editor blockquote {
+  border-left: 3px solid var(--color-accent);
+  margin: 0.5em 0;
+  padding-left: 0.75rem;
+  font-style: italic;
+}
+
+.novedad-editor:empty:before {
+  color: var(--color-muted);
+  content: attr(data-placeholder);
+}

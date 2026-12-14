@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { RichTextEditor } from '@/components/admin/RichTextEditor'
+import { stripHtml } from '@/lib/sanitizeHtml'
 import {
   createNovedad,
   fetchNovedadById,
@@ -86,10 +88,27 @@ export function AdminNovedadFormPage() {
     e.preventDefault()
     setSaving(true)
     setError(null)
+
+    const title = form.title.trim()
+    const summary = form.summary.trim()
+    const body = form.body.trim()
+    const plainSummary = stripHtml(summary)
+
+    if (title.length < 3) {
+      setError('El título debe tener al menos 3 caracteres.')
+      setSaving(false)
+      return
+    }
+    if (plainSummary.length < 3) {
+      setError('El resumen debe tener al menos 3 caracteres de texto.')
+      setSaving(false)
+      return
+    }
+
     const payload = {
-      title: form.title.trim(),
-      summary: form.summary.trim(),
-      body: form.body.trim(),
+      title,
+      summary,
+      body,
       image_url: form.image_url.trim() || null,
       published: publish ?? form.published,
     }
@@ -122,7 +141,10 @@ export function AdminNovedadFormPage() {
         </h1>
       </div>
 
-      <form onSubmit={(e) => void onSubmit(e)} className="space-y-5 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5">
+      <form
+        onSubmit={(e) => void onSubmit(e)}
+        className="space-y-5 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-ink/5"
+      >
         <label className="block text-sm font-semibold text-ink">
           Título *
           <input
@@ -135,44 +157,53 @@ export function AdminNovedadFormPage() {
           />
         </label>
 
-        <label className="block text-sm font-semibold text-ink">
-          Resumen (aparece en la portada) *
-          <textarea
-            required
-            minLength={3}
-            maxLength={400}
-            rows={3}
-            value={form.summary}
-            onChange={(e) => setField('summary', e.target.value)}
-            className="mt-1 w-full rounded-lg border border-ink/15 bg-sand/40 px-3 py-2 font-normal outline-none focus:ring-2 focus:ring-nav"
-          />
-        </label>
+        <RichTextEditor
+          label="Resumen (aparece en la portada) *"
+          value={form.summary}
+          onChange={(html) => setField('summary', html)}
+          placeholder="Resumen con formato, enlaces, etc."
+          minHeight="6rem"
+        />
 
-        <label className="block text-sm font-semibold text-ink">
-          Texto completo (opcional)
-          <textarea
-            rows={6}
-            value={form.body}
-            onChange={(e) => setField('body', e.target.value)}
-            className="mt-1 w-full rounded-lg border border-ink/15 bg-sand/40 px-3 py-2 font-normal outline-none focus:ring-2 focus:ring-nav"
-          />
-        </label>
+        <RichTextEditor
+          label="Texto completo (opcional)"
+          value={form.body}
+          onChange={(html) => setField('body', html)}
+          placeholder="Detalle de la novedad…"
+          minHeight="10rem"
+        />
 
         <div>
-          <p className="text-sm font-semibold text-ink">Imagen (opcional, máx. 3 MB)</p>
+          <p className="text-sm font-semibold text-ink">Imagen de portada</p>
+          <p className="mt-1 text-xs font-normal text-muted">
+            Subí un archivo (JPG/PNG/WebP/GIF, máx. 3 MB) o pegá una URL pública.
+          </p>
           <input
             type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif"
-            className="mt-2 block w-full text-sm text-muted"
+            accept="image/jpeg,image/jpg,image/png,image/webp,image/gif"
+            className="mt-2 block w-full text-sm font-normal text-muted"
             disabled={uploading}
             onChange={(e) => void onUpload(e.target.files?.[0] ?? null)}
           />
-          {uploading && <p className="mt-1 text-sm text-muted">Subiendo…</p>}
+          <label className="mt-3 block text-sm font-semibold text-ink">
+            O URL de imagen
+            <input
+              type="url"
+              placeholder="https://…"
+              value={form.image_url}
+              onChange={(e) => setField('image_url', e.target.value)}
+              className="mt-1 w-full rounded-lg border border-ink/15 bg-sand/40 px-3 py-2 font-normal outline-none focus:ring-2 focus:ring-nav"
+            />
+          </label>
+          {uploading && <p className="mt-1 text-sm font-normal text-muted">Subiendo…</p>}
           {form.image_url && (
             <img
               src={form.image_url}
               alt="Vista previa"
-              className="mt-3 max-h-48 rounded-lg object-cover"
+              className="mt-3 max-h-48 w-full rounded-lg object-cover"
+              onError={() =>
+                setError('La imagen no se pudo cargar. Revisá la URL o volvé a subir el archivo.')
+              }
             />
           )}
         </div>

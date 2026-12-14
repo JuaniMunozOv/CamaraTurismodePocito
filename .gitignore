@@ -18,6 +18,13 @@ dist-ssr
 .env.*
 !.env.example
 
+# Guía turística (SQLite y fotos subidas)
+apps/guia-api/data/*.sqlite
+apps/guia-api/data/*.sqlite-*
+apps/guia-api/uploads/*
+!apps/guia-api/uploads/.gitkeep
+!apps/guia-api/data/.gitkeep
+
 # Editor
 .vscode/*
 !.vscode/extensions.json

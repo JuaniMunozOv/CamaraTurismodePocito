@@ -25,7 +25,7 @@ export function HomePage() {
       <section id="mapa" className="mx-auto max-w-6xl px-4 py-16" aria-labelledby="mapa-title">
         <div className="mb-8 max-w-2xl">
           <h2 id="mapa-title" className="font-display text-3xl font-semibold text-ink sm:text-4xl">
-            Mapa de emprendedores
+            Mapa
           </h2>
           <p className="mt-3 text-muted">
             Activá o desactivá capas por rubro y encontrá cada lugar en Pocito.

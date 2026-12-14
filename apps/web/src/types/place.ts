@@ -10,7 +10,10 @@ export type Place = {
   name: string
   category: CategorySlug
   description: string
+  /** Imagen principal (compatibilidad) */
   image?: string
+  /** Galería: si hay más de una, la tarjeta muestra carrusel */
+  images?: string[]
   website?: string
   phone?: string
   instagram?: string
@@ -32,4 +35,14 @@ export type Novelty = {
   date: string
   summary: string
   body: string
+  imageUrl?: string | null
+}
+
+/** Une image + images en una lista única sin duplicados */
+export function placeImages(place: Place): string[] {
+  const list = [...(place.images ?? [])]
+  if (place.image && !list.includes(place.image)) {
+    list.unshift(place.image)
+  }
+  return list
 }

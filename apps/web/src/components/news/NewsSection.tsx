@@ -1,29 +1,34 @@
 import { useEffect, useState } from 'react'
 import { NOVEDADES } from '@/data/novedades'
 import { formatDateEs } from '@/lib/format'
+import { sanitizeNovedadHtml } from '@/lib/sanitizeHtml'
 import { isSupabaseConfigured } from '@/lib/supabase'
 import { fetchPublishedNovedades } from '@/services/novedades'
 import type { Novelty } from '@/types/place'
+
+type NewsItem = Novelty & { imageUrl?: string | null }
 
 function toNovelty(row: {
   id: string
   title: string
   summary: string
   body: string
+  image_url: string | null
   published_at: string | null
   created_at: string
-}): Novelty {
+}): NewsItem {
   return {
     id: row.id,
     title: row.title,
     summary: row.summary,
     body: row.body,
+    imageUrl: row.image_url,
     date: (row.published_at ?? row.created_at).slice(0, 10),
   }
 }
 
 export function NewsSection() {
-  const [items, setItems] = useState<Novelty[]>(NOVEDADES)
+  const [items, setItems] = useState<NewsItem[]>(NOVEDADES)
   const [loaded, setLoaded] = useState(!isSupabaseConfigured)
 
   useEffect(() => {
@@ -73,16 +78,37 @@ export function NewsSection() {
             {items.map((n) => (
               <li
                 key={n.id}
-                className="rounded-2xl border border-ink/8 bg-sand/80 p-6 text-center shadow-sm"
+                className="overflow-hidden rounded-2xl border border-ink/8 bg-sand/80 text-center shadow-sm"
               >
-                <time
-                  className="text-xs font-semibold uppercase tracking-wide text-nav"
-                  dateTime={n.date}
-                >
-                  {formatDateEs(n.date)}
-                </time>
-                <h3 className="mt-2 font-display text-2xl font-semibold text-ink">{n.title}</h3>
-                <p className="mt-2 text-muted">{n.summary}</p>
+                {n.imageUrl && (
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-ink/5">
+                    <img
+                      src={n.imageUrl}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                )}
+                <div className="p-6">
+                  <time
+                    className="text-xs font-semibold uppercase tracking-wide text-nav"
+                    dateTime={n.date}
+                  >
+                    {formatDateEs(n.date)}
+                  </time>
+                  <h3 className="mt-2 font-display text-2xl font-semibold text-ink">{n.title}</h3>
+                  <div
+                    className="novedad-content mt-3 text-left text-muted"
+                    dangerouslySetInnerHTML={{ __html: sanitizeNovedadHtml(n.summary) }}
+                  />
+                  {n.body?.trim() && (
+                    <div
+                      className="novedad-content mt-4 border-t border-ink/10 pt-4 text-left text-muted"
+                      dangerouslySetInnerHTML={{ __html: sanitizeNovedadHtml(n.body) }}
+                    />
+                  )}
+                </div>
               </li>
             ))}
           </ul>
